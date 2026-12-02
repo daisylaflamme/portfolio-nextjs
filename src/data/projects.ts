@@ -574,17 +574,40 @@ export const projects: Project[] = [
   },
   {
     id: "portfolio-redesign-nextjs",
-    title: "Portfolio Redesign: Bootstrap → Next.js + Tailwind",
+    title: "Portfolio Redesign: Bootstrap → Next.js → v3",
     summary:
-      "Redesigned my personal portfolio from a Bootstrap/HTML/CSS/JavaScript site into a modern Next.js + Tailwind codebase as a structured learning project for React fundamentals, reusable component architecture, and state management.",
-    description: "Rebuilt my portfolio as a hands-on React learning initiative. The original site featured a content-heavy layout and a custom two-flower homepage navigation built with Bootstrap, HTML, CSS, and JavaScript. The new version uses Next.js and Tailwind for a more modern, maintainable UI and is deployed with Vercel, while also serving as a practical way to deepen my understanding of React concepts such as component composition, props and state, hooks, and predictable UI state flows. I also used an AI agent to crawl my original portfolio, collect project and image content, and convert it into a structured JSON data source used to power the React components. See the before-and-after images below.",
-    thumbnail: "/images/projects/thumbnails/portfolio-red.webp",
-    images: [
-      "/images/projects/old-portfolio.webp",
-      "/images/projects/portfolio-redesign.webp"
+      "Rebuilt my portfolio three times: a Bootstrap site, a first Next.js + Tailwind version for learning React, and v3, a redesign I made after reviewing visitor data in Vercel Analytics.",
+    description:
+      "Version 1 was a Bootstrap, HTML, CSS and JavaScript site with a content-heavy layout and a custom two-flower navigation. Version 2 rebuilt it in Next.js and Tailwind as a hands-on React learning project: an AI agent crawled the original site and turned its projects and images into a structured data source for the React components. After reviewing visitor data in Vercel Analytics, I redesigned it again as version 3: dark first with a light theme, work grouped by category, case studies in accessible dialogs, live data dashboards and a blog. I built v3 with Claude Code as an AI assistant while owning the architecture, design and review.",
+    role: "Designer and engineer (solo)",
+    team: "Solo project, built with Claude Code as an AI assistant",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "D3", "GraphQL", "Playwright", "Vercel"],
+    problem:
+      "The portfolio needed to show senior-level work to recruiters and hiring managers quickly, on phones as well as desktops, and the earlier flower navigation put a menu between visitors and the work.",
+    whatIBuilt: [
+      "A dark-first design system with a light theme: color tokens as CSS variables exposed to Tailwind, with WCAG AA contrast in both themes.",
+      "Work grouped by category (web engineering, dashboards, graphics, presentations), with case-study dialogs and shareable ?project= links.",
+      "Two live data dashboards (D3, GraphQL, optional Postgres and an AI summary) and a blog with diagrams for both themes.",
+      "Strict TypeScript, unit tests, and Playwright end-to-end tests at 390px and 1280px with axe checks in both themes, run in CI on every pull request.",
+      "Cookieless Vercel Analytics and a plain-language privacy page.",
     ],
-    imageAlt:
-      "See before and after: legacy portfolio with two-flower navigation concept (before) and the updated portfolio navigation layout (after).",
+    thumbnail: "/images/projects/thumbnails/portfolio-red.webp",
+    heroImage: "/images/projects/portfolio-v3/portfolio-v3-hero.webp",
+    images: [
+      "/images/projects/portfolio-v3/portfolio-v3-desktop.webp",
+      "/images/projects/portfolio-v3/portfolio-v3-light-desktop.webp",
+      "/images/projects/portfolio-v3/portfolio-v3-phone.webp",
+      "/images/projects/portfolio-redesign.webp",
+      "/images/projects/old-portfolio.webp",
+    ],
+    imageAlt: "Version 3 of the portfolio home page in the dark theme, in a browser window.",
+    imageAlts: [
+      "Version 3 of the portfolio home page in the dark theme, in a browser window.",
+      "Version 3 of the portfolio home page in the light theme, in a browser window.",
+      "Version 3 of the portfolio home page on a phone, in the dark theme.",
+      "Version 2: the first Next.js portfolio, with a flower-shaped navigation and a slide-out menu.",
+      "Version 1: the original Bootstrap portfolio with a two-flower navigation concept.",
+    ],
     link: null,
     extraLinks: [
       {
@@ -592,7 +615,7 @@ export const projects: Project[] = [
         href: "https://github.com/daisylaflamme/portfolio-nextjs",
       },
     ],
-    tags: ["html", "nextjs", "react", "tailwind", "javascript", "ai", "css"],
+    tags: ["html", "nextjs", "react", "typescript", "tailwind", "d3", "accessibility", "javascript", "ai", "css"],
   },
   {
     id: "product-card-redesign",

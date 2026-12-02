@@ -34,6 +34,24 @@ const entries = [
     // The laptop starts at the section tabs: filters, KPI tiles, monthly line and map; the phone keeps the title.
     scrollTo: { desktop: '[aria-label="Dashboard sections"]' },
   },
+  {
+    // Portfolio v3 case study: the home page, dark, laptop + phone composite for the card.
+    route: "/",
+    name: "portfolio-v3",
+    viewports: ["desktop", "phone"],
+    theme: "dark",
+    outDir: "public/images/projects/portfolio-v3",
+    hero: true,
+  },
+  {
+    // The same home page in the light theme, for the case-study gallery.
+    route: "/",
+    name: "portfolio-v3-light",
+    viewports: ["desktop"],
+    theme: "light",
+    outDir: "public/images/projects/portfolio-v3",
+    hero: false,
+  },
 ];
 
 export default entries;

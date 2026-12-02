@@ -7,9 +7,9 @@ import { blogPath, blogPosts, formatPostDate, getPost, headingIds, isExternal } 
 import type { BlogBlock } from "./types.ts";
 
 describe("blog posts", () => {
-  it("has unique slugs and five notes", () => {
+  it("has unique slugs and six posts", () => {
     const slugs = blogPosts.map((post) => post.slug);
-    assert.equal(slugs.length, 5);
+    assert.equal(slugs.length, 6);
     assert.equal(new Set(slugs).size, slugs.length);
   });
 
@@ -102,7 +102,7 @@ describe("formatPostDate", () => {
 });
 
 describe("blog SEO helpers", () => {
-  it("post priority sits below the Notes index", () => {
+  it("post priority sits below the blog index", () => {
     assert.ok(BLOG_POST_PRIORITY < PAGES.blog.priority);
     assert.ok(BLOG_POST_PRIORITY > 0);
   });

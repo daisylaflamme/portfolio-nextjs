@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { blogPath, blogPosts } from "../src/data/blog";
 import { PAGES } from "../src/lib/seo";
 
-test("notes index lists every post", async ({ page }) => {
+test("blog index lists every post", async ({ page }) => {
   await page.goto(PAGES.blog.path);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(PAGES.blog.title);
   for (const post of blogPosts) {
@@ -12,12 +12,12 @@ test("notes index lists every post", async ({ page }) => {
 
 const withCode = blogPosts.find((p) => p.body.some((block) => block.type === "code")) ?? blogPosts[0];
 
-test("a note has the title, breadcrumb and a code sample", async ({ page }) => {
+test("a post has the title, breadcrumb and a code sample", async ({ page }) => {
   const post = withCode;
   await page.goto(blogPath(post.slug));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(post.title);
   const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
-  await expect(crumbs.getByRole("link", { name: "Notes" })).toHaveAttribute("href", PAGES.blog.path);
+  await expect(crumbs.getByRole("link", { name: PAGES.blog.title })).toHaveAttribute("href", PAGES.blog.path);
   await expect(page.locator("pre code").first()).toBeVisible();
 });
 
