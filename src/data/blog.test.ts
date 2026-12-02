@@ -7,9 +7,9 @@ import { blogPath, blogPosts, formatPostDate, getPost, headingIds, isExternal } 
 import type { BlogBlock } from "./types.ts";
 
 describe("blog posts", () => {
-  it("has unique slugs and five notes", () => {
+  it("has unique slugs and six posts", () => {
     const slugs = blogPosts.map((post) => post.slug);
-    assert.equal(slugs.length, 5);
+    assert.equal(slugs.length, 6);
     assert.equal(new Set(slugs).size, slugs.length);
   });
 
