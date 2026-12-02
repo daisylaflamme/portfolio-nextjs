@@ -44,7 +44,7 @@ const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "There’s research behind the quality gain too. In a well-known study by Alistair Cockburn and Laurie Williams, pairs spent about 15% more total effort than solo developers, but their code had about 15% fewer defects, and fewer defects saves far more time later.",
+        text: "There’s research behind the quality gain too. In a well-known study by Alistair Cockburn and Laurie Williams, pairs spent about 15% more total effort than solo developers, but their code had about 15% fewer defects, and fewer defects saves far more time later (see Sources below).",
       },
       { type: "h2", text: "When it isn’t" },
       {
@@ -79,6 +79,20 @@ const posts: BlogPost[] = [
       {
         type: "p",
         text: "Pair when two minds make the work faster or better: hard problems, stuck moments, risky code and learning. Work solo when the path is clear. And treat developer experience as part of the product, because how a team works shows up in what it ships.",
+      },
+      { type: "h2", text: "Sources" },
+      {
+        type: "p",
+        text: "Alistair Cockburn and Laurie Williams, “The Costs and Benefits of Pair Programming” (2000): the study behind the 15% effort and 15% fewer defects figures.",
+        link: {
+          href: "https://web.eecs.umich.edu/~weimerw/2018-481/readings/pairprogramming.pdf",
+          label: "Read the paper (PDF)",
+        },
+      },
+      {
+        type: "p",
+        text: "Abi Noda, Margaret-Anne Storey, Nicole Forsgren and Michaela Greiler, “DevEx: What Actually Drives Productivity,” ACM Queue (2023): the three parts of developer experience (feedback loops, cognitive load and flow).",
+        link: { href: "https://queue.acm.org/detail.cfm?id=3595878", label: "Read the article" },
       },
     ],
   },
