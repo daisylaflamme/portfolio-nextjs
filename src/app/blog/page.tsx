@@ -9,7 +9,7 @@ export default function BlogIndexPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <header className="mb-10">
-        <p className="font-mono text-[13px] text-accent">{"// notes"}</p>
+        <p className="font-mono text-[13px] text-accent">{"// blog"}</p>
         <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-bold tracking-tight text-fg">
           {PAGES.blog.title}
         </h1>

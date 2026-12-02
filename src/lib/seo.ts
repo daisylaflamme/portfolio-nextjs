@@ -89,9 +89,9 @@ export const PAGES: Record<PageKey, PageInfo> = {
   },
   blog: {
     path: "/blog",
-    title: "Notes",
+    title: "Blog",
     description:
-      "Technical notes by Daisy Laflamme on Angular, React, REST integrations, accessibility and automated testing from production storefronts and side projects.",
+      "Blog posts by Daisy Laflamme on Angular, React, REST integrations, accessibility and automated testing from production storefronts and side projects.",
     priority: 0.7,
   },
   about: {
@@ -124,7 +124,7 @@ export const PAGES: Record<PageKey, PageInfo> = {
   },
 };
 
-/** Sitemap and metadata priority for each Notes post, a step below the Notes index. */
+/** Sitemap and metadata priority for each blog post, a step below the blog index. */
 export const BLOG_POST_PRIORITY = Math.round((PAGES.blog.priority - 0.15) * 100) / 100;
 
 /**

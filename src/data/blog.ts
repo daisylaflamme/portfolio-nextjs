@@ -2,9 +2,9 @@ import { ONLINE_RETAIL_PATH } from "../lib/dashboards/online-retail/content.ts";
 import type { BlogBlock, BlogPost } from "./types.ts";
 
 /**
- * Notes at /blog, newest first. Written from work that actually exists: Blueport Angular
+ * Blog posts at /blog, newest first. Written from work that actually exists: Blueport Angular
  * storefronts, GifSpark (React), this Next.js portfolio, js-in-colors (Angular 22), and what
- * Daisy learned building in Webflow. A note is never dated before the work it mentions.
+ * Daisy learned building in Webflow. A post is never dated before the work it mentions.
  */
 const posts: BlogPost[] = [
   {

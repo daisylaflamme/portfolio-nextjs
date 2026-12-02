@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         <ol className="flex flex-wrap items-center gap-2">
           <li>
             <Link href={PAGES.blog.path} className="inline-flex min-h-11 items-center underline hover:text-fg">
-              Notes
+              {PAGES.blog.title}
             </Link>
           </li>
           <li aria-hidden="true">/</li>
@@ -115,7 +115,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           href={PAGES.blog.path}
           className="inline-flex min-h-11 items-center font-mono text-[15px] text-accent no-underline hover:underline"
         >
-          All notes
+          All posts
         </Link>
       </p>
     </main>

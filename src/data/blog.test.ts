@@ -102,7 +102,7 @@ describe("formatPostDate", () => {
 });
 
 describe("blog SEO helpers", () => {
-  it("post priority sits below the Notes index", () => {
+  it("post priority sits below the blog index", () => {
     assert.ok(BLOG_POST_PRIORITY < PAGES.blog.priority);
     assert.ok(BLOG_POST_PRIORITY > 0);
   });
