@@ -4,6 +4,7 @@
  * Writes run in an explicit READ WRITE transaction: the reader role's sessions are read-only
  * by default, and its grants allow writing only these two tables.
  */
+import { logFailure } from "../fallback.ts";
 import type { Query } from "../sql.ts";
 import { MemoryCache, SUMMARY_DAILY_CAP, type DailyCap, type SummaryCache } from "./guards.ts";
 
@@ -60,7 +61,7 @@ export class FallbackDailyCap implements DailyCap {
   private readonly fallback: DailyCap;
   private readonly log: (message: string, error: unknown) => void;
 
-  constructor(primary: DailyCap, fallback: DailyCap, log: (message: string, error: unknown) => void = (m, e) => console.error(m, e)) {
+  constructor(primary: DailyCap, fallback: DailyCap, log: (message: string, error: unknown) => void = logFailure) {
     this.primary = primary;
     this.fallback = fallback;
     this.log = log;
