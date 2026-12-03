@@ -7,8 +7,11 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { SummaryPrompt } from "./prompt.ts";
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
-/** Small, but leaves room for adaptive thinking, which can't be turned off on Claude Opus 5.5. */
-export const MAX_TOKENS = 1024;
+/**
+ * Thinking counts toward this and can't be turned off on Claude Opus 5.5. A cut-off reply is
+ * billed but never cached, so leave plenty of room; only generated tokens are billed.
+ */
+export const MAX_TOKENS = 4096;
 /** Models that accept the server-side refusal fallback (fallbacks: "default"). */
 const FALLBACK_MODELS = new Set(["claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"]);
 

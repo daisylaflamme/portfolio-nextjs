@@ -4,6 +4,7 @@
  * with the live database, the cap and cache are shared through Postgres (summaryStore.ts).
  */
 import { serializeFilters } from "../params.ts";
+import type { SourceKind } from "../source.ts";
 import type { DashboardMeta } from "../types.ts";
 import { PROMPT_VERSION } from "./prompt.ts";
 import type { SummaryRequest } from "./validate.ts";
@@ -105,9 +106,12 @@ export class MemoryCache implements SummaryCache {
   }
 }
 
-/** Same tab, filters, model and prompt version → same summary (the data never changes). */
-export function summaryCacheKey(req: SummaryRequest, meta: DashboardMeta, model: string): string {
-  return [req.tab, serializeFilters(meta, req.filters) || "?", model, PROMPT_VERSION].join("|");
+/**
+ * Same tab, filters, data source, model and prompt version → same summary (the data never
+ * changes). The source is included because live and snapshot figures can differ for a view.
+ */
+export function summaryCacheKey(req: SummaryRequest, meta: DashboardMeta, kind: SourceKind, model: string): string {
+  return [req.tab, serializeFilters(meta, req.filters) || "?", kind, model, PROMPT_VERSION].join("|");
 }
 
 /** The client's IP as Vercel (and most proxies) report it. */
