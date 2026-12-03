@@ -24,6 +24,8 @@ grant select on online_retail.mv_month_country,
 alter default privileges in schema online_retail grant select on tables to online_retail_reader;
 
 -- Nothing anywhere else: no public schema objects, no writes.
+-- This also removes the grants from 005, so always rerun 005_ai_summaries.sql after this file;
+-- otherwise summaries stop being saved and every request pays for a new one.
 revoke all on schema public from online_retail_reader;
 revoke insert, update, delete, truncate on all tables in schema online_retail from online_retail_reader;
 

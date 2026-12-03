@@ -80,9 +80,11 @@ About 1M rows in `sales`, roughly 250 MB with indexes and views. That fits Supab
 
 ## AI summaries (005)
 
-When `ANTHROPIC_API_KEY` is also set, "Summarize this view" caches each summary in `online_retail.ai_summaries` (one per tab, filters, model and prompt version, since the data never changes) and counts Claude calls per UTC day in `online_retail.ai_summary_usage`, so the cache and the daily cap are shared by every server instance.
+When `ANTHROPIC_API_KEY` is also set, "Summarize this view" caches each summary in `online_retail.ai_summaries` (one per tab, filters, data source, model and prompt version, since the data never changes) and counts Claude calls per UTC day in `online_retail.ai_summary_usage`, so the cache and the daily cap are shared by every server instance.
 
 The reader can select, insert and update these two tables and nothing else. Its sessions stay read-only by default; the summary store opens an explicit `begin read write` transaction for these writes only. Writes to `sales`, `products` or the views, and any delete, are still refused.
+
+**Rerun `005_ai_summaries.sql` whenever you rerun `004_reader_role.sql`.** 004 revokes writes on every table in the schema, including these two. Without them the site still works, but summaries aren't saved to Postgres and the shared daily cap falls back to each instance's own count.
 
 ```sql
 -- Calls today, and the cached summaries.

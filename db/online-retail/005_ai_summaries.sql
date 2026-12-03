@@ -5,7 +5,7 @@
 -- transaction for these writes only.
 
 create table if not exists online_retail.ai_summaries (
-  cache_key  text primary key,      -- tab | filters | model | prompt version
+  cache_key  text primary key,      -- tab | filters | data source | model | prompt version
   summary    text not null,
   model      text not null,
   created_at timestamptz not null default now()
