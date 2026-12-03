@@ -50,7 +50,8 @@ export async function handleSummary(request: Request, deps: SummaryDeps): Promis
   const parsed = parseSummaryRequest(body, deps.source.meta);
   if (!parsed.ok) return errorResponse(400, parsed.error);
 
-  const key = summaryCacheKey(parsed.value, deps.source.meta, deps.model);
+  const kind = await deps.source.status();
+  const key = summaryCacheKey(parsed.value, deps.source.meta, kind, deps.model);
   const cached = await deps.cache.get(key).catch((e) => {
     log("[online-retail] summary cache read failed", e);
     return undefined;
@@ -64,6 +65,9 @@ export async function handleSummary(request: Request, deps: SummaryDeps): Promis
   if (!(await deps.cap.take())) return errorResponse(429, "Today’s summary limit has been reached. Try again tomorrow.");
 
   const facts = await buildFacts(parsed.value.tab, parsed.value.filters, deps.source);
+  // If the database failed while the facts were read, they may mix live and snapshot figures:
+  // show the summary, but don't save it.
+  const cacheable = (await deps.source.status()) === kind;
   const prompt = buildSummaryPrompt(facts);
   const signal = request.signal;
 
@@ -80,7 +84,7 @@ export async function handleSummary(request: Request, deps: SummaryDeps): Promis
         const complete = summary.trim();
         if (!complete) throw new SummaryError("The summary came back empty. Try again.");
         send({ type: "done", cached: false });
-        await deps.cache.set(key, complete, deps.model).catch((e) => log("[online-retail] summary cache write failed", e));
+        if (cacheable) await deps.cache.set(key, complete, deps.model).catch((e) => log("[online-retail] summary cache write failed", e));
       } catch (error) {
         if (signal.aborted) return; // the visitor pressed stop; nothing to report
         if (!(error instanceof SummaryError)) log("[online-retail] summary failed", error);

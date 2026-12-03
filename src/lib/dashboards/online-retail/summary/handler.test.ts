@@ -118,7 +118,20 @@ describe("handleSummary", () => {
     const [e] = await events(res2);
     assert.equal(e.type, "error");
     assert.doesNotMatch(JSON.stringify(e), /10\.0\.0\.3/);
-    assert.equal((await cache.get(`overview|?from=2011-01&to=2011-06&country=${slugify(germany)}|test-model|v1`)), undefined);
+    assert.equal((await cache.get(`overview|?from=2011-01&to=2011-06&country=${slugify(germany)}|snapshot|test-model|v1`)), undefined);
+  });
+
+  it("doesn't save a summary when the data source changed while its facts were read", async () => {
+    const kinds: ("live" | "snapshot")[] = [];
+    const flaky = { ...source, status: async () => kinds.shift() ?? ("live" as const) };
+    const streamer = fakeStreamer(["Summary."]);
+    const d = deps({ source: flaky, streamer });
+    // status() runs for the cache key, inside buildFacts, then again after the facts.
+    kinds.push("live", "live", "snapshot");
+    assert.deepEqual((await events(await handleSummary(post(BODY), d))).at(-1), { type: "done", cached: false });
+    assert.deepEqual((await events(await handleSummary(post(BODY), d))).at(-1), { type: "done", cached: false });
+    assert.deepEqual((await events(await handleSummary(post(BODY), d))).at(-1), { type: "done", cached: true });
+    assert.equal(streamer.prompts.length, 2);
   });
 
   it("an empty summary is an error", async () => {

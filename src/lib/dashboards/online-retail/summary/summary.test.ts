@@ -134,12 +134,13 @@ describe("guards", () => {
     assert.equal(await cap.take(), true);
   });
 
-  it("cache keys are stable per tab, filters, model and prompt version", () => {
-    const key = summaryCacheKey({ tab: "overview", filters: F }, meta, "claude-opus-5-5");
-    assert.equal(key, `overview|?from=2011-01&to=2011-06&country=${slugify(germany)}&category=${slugify(category)}|claude-opus-5-5|${PROMPT_VERSION}`);
-    assert.notEqual(key, summaryCacheKey({ tab: "returns", filters: F }, meta, "claude-opus-5-5"));
-    assert.notEqual(key, summaryCacheKey({ tab: "overview", filters: F }, meta, "claude-haiku-5-5"));
-    assert.equal(summaryCacheKey({ tab: "overview", filters: ALL_TIME }, meta, "m"), `overview|?|m|${PROMPT_VERSION}`);
+  it("cache keys are stable per tab, filters, data source, model and prompt version", () => {
+    const key = summaryCacheKey({ tab: "overview", filters: F }, meta, "live", "claude-opus-5-5");
+    assert.equal(key, `overview|?from=2011-01&to=2011-06&country=${slugify(germany)}&category=${slugify(category)}|live|claude-opus-5-5|${PROMPT_VERSION}`);
+    assert.notEqual(key, summaryCacheKey({ tab: "returns", filters: F }, meta, "live", "claude-opus-5-5"));
+    assert.notEqual(key, summaryCacheKey({ tab: "overview", filters: F }, meta, "snapshot", "claude-opus-5-5"));
+    assert.notEqual(key, summaryCacheKey({ tab: "overview", filters: F }, meta, "live", "claude-haiku-5-5"));
+    assert.equal(summaryCacheKey({ tab: "overview", filters: ALL_TIME }, meta, "snapshot", "m"), `overview|?|snapshot|m|${PROMPT_VERSION}`);
   });
 
   it("the LRU cache evicts the least recently used entry", async () => {
