@@ -68,6 +68,12 @@ create index if not exists sales_basket_idx
 vacuum analyze online_retail.sales;
 ```
 
+Then drop the index it replaces (basket was its only user):
+
+```sql
+drop index if exists online_retail.sales_stock_month_idx;
+```
+
 ## Reloading
 
 `load.sql` replaces the tables and refreshes every view, so rerun it after rebuilding the CSVs. For a refresh
