@@ -8,11 +8,20 @@ import type { Filters, ProductMonthly, ProductSearchRow } from "./types.ts";
 
 const RECHECK_MS = 30_000;
 
+/**
+ * Logs one Error whose message names the failing call and carries the database error as its
+ * cause, so the dev overlay and the server logs show which query failed, not only pg's text.
+ */
+export function logFailure(message: string, error: unknown): void {
+  const detail = error instanceof Error ? error.message : String(error);
+  console.error(new Error(`${message}: ${detail}`, { cause: error }));
+}
+
 export function withSnapshotFallback(
   live: DataSource,
   snapshot: DataSource,
   ping: () => Promise<unknown>,
-  log: (message: string, error: unknown) => void = (m, e) => console.error(m, e),
+  log: (message: string, error: unknown) => void = logFailure,
 ): DataSource {
   let failedAt = 0;
   let checked: { at: number; kind: SourceKind } | null = null;

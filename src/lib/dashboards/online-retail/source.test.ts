@@ -59,6 +59,16 @@ describe("withSnapshotFallback", () => {
     assert.equal(await source.productMonthly?.("85123A", ALL_TIME), null);
   });
 
+  it("logs by default one Error that names the failing call and keeps the database error as its cause", async (t) => {
+    const errors = t.mock.method(console, "error", () => {});
+    const quiet = withSnapshotFallback(failing, onlineRetailSource, async () => [{ "?column?": 1 }]);
+    await quiet.cohorts(ALL_TIME);
+    const [logged] = errors.mock.calls[0].arguments as [Error];
+    assert.ok(logged instanceof Error);
+    assert.equal(logged.message, "[online-retail] live cohorts failed; answering from the snapshot: connection refused");
+    assert.equal((logged.cause as Error).message, "connection refused");
+  });
+
   it("reports 'live' when the database answers", async () => {
     const ok = withSnapshotFallback(failing, onlineRetailSource, async () => [{ "?column?": 1 }], () => {});
     assert.equal(await ok.status(), "live");

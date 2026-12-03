@@ -38,6 +38,8 @@ export default defineConfig({
     timeout: 60_000,
     // A placeholder, not a secret: it makes the server render the Online Retail summary panel.
     // Every e2e test mocks /api/online-retail/summary with page.route, so nothing reaches Anthropic.
-    env: { ANTHROPIC_API_KEY: "e2e-placeholder-not-a-key" },
+    // Empty, not unset: Next doesn't override a variable that already exists, so a local
+    // .env.local database URL can't switch the tests (which expect the snapshot) to live data.
+    env: { ANTHROPIC_API_KEY: "e2e-placeholder-not-a-key", ONLINE_RETAIL_DATABASE_URL: "" },
   },
 });

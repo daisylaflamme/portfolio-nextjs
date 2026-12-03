@@ -176,8 +176,9 @@ export function basketQuery(f: Filters): Query {
   const country = f.country !== ALL ? `country = ${p.add(f.country)}` : null;
   const category = f.category !== ALL ? `category = ${p.add(f.category)}` : null;
   const scope = [range, country, category].filter((c): c is string => c !== null);
-  // Only the ten top products' lines are read from `sales` (via the stock_code index), so even
-  // the whole period stays fast. Their category is fixed, so it needs no condition there.
+  // Only the ten top products' lines are read from `sales`, through the covering index
+  // sales_basket_idx (002_indexes.sql), so even the whole period stays well under the 5 s
+  // statement timeout. Their category is fixed, so it needs no condition there.
   const lines = ["not s.is_return", `s.${range}`, ...(country ? [`s.${country}`] : [])];
   return {
     text: `with top as (
@@ -194,19 +195,25 @@ baskets as (
   join top using (stock_code)
   where ${lines.join(" and ")}
 ),
+-- Count pairs first (at most 55 rows), then add ranks and names: joining names before
+-- grouping looked them up and sorted them once per order line (~44k rows for the whole period).
+pairs as (
+  select a.stock_code as a, b.stock_code as b, count(*)::float8 as orders
+  from baskets a
+  join baskets b on a.invoice = b.invoice and a.stock_code <= b.stock_code
+  group by a.stock_code, b.stock_code
+),
 total as (
   select coalesce(sum(orders), 0)::float8 as orders from ${monthTable(f)} where ${scope.join(" and ")}
 )
-select a.stock_code as a, b.stock_code as b, ta.rk::int as a_rank, tb.rk::int as b_rank,
-  coalesce(pa.description, a.stock_code) as a_description, coalesce(pb.description, b.stock_code) as b_description,
-  count(*)::float8 as orders, (select orders from total) as total_orders
-from baskets a
-join baskets b on a.invoice = b.invoice and a.stock_code <= b.stock_code
-join top ta on ta.stock_code = a.stock_code
-join top tb on tb.stock_code = b.stock_code
-left join ${S}.products pa on pa.stock_code = a.stock_code
-left join ${S}.products pb on pb.stock_code = b.stock_code
-group by a.stock_code, b.stock_code, ta.rk, tb.rk, pa.description, pb.description`,
+select p.a, p.b, ta.rk::int as a_rank, tb.rk::int as b_rank,
+  coalesce(pa.description, p.a) as a_description, coalesce(pb.description, p.b) as b_description,
+  p.orders, (select orders from total) as total_orders
+from pairs p
+join top ta on ta.stock_code = p.a
+join top tb on tb.stock_code = p.b
+left join ${S}.products pa on pa.stock_code = p.a
+left join ${S}.products pb on pb.stock_code = p.b`,
     values: p.values,
   };
 }

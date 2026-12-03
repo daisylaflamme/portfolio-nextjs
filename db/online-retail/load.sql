@@ -41,7 +41,8 @@ select code, nullif(description, ''), category from stage_products;
 
 commit;
 
-analyze online_retail.sales;
+-- vacuum sets the visibility map, so basket can read sales_basket_idx without visiting the table.
+vacuum analyze online_retail.sales;
 analyze online_retail.products;
 
 refresh materialized view online_retail.mv_month_country;

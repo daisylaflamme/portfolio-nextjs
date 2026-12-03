@@ -49,6 +49,31 @@ You need `psql` (PostgreSQL client 14+) on your machine. The SQL files themselve
    ONLINE_RETAIL_DATABASE_URL=postgresql://online_retail_reader.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:6543/postgres
    ```
 
+## Statement timeout and the basket index
+
+The reader stops any query after 5 s, and the dashboard then shows that view from the snapshot (logged as
+`[online-retail] live <method> failed; answering from the snapshot: …`). Basket for the whole period is the
+heaviest query: it reads every order line of the ten top products from `sales`. `sales_basket_idx` in
+`002_indexes.sql` covers those columns so it reads the index alone. On a database set up before that index
+existed, add it once as the owner, in **two separate runs**. The Supabase SQL editor wraps a multi-statement
+run in a transaction, and `vacuum` can't run inside one, so pasting both together fails and rolls back the
+index too:
+
+```sql
+create index if not exists sales_basket_idx
+  on online_retail.sales (stock_code, month) include (invoice, country, is_return);
+```
+
+```sql
+vacuum analyze online_retail.sales;
+```
+
+Then drop the index it replaces (basket was its only user):
+
+```sql
+drop index if exists online_retail.sales_stock_month_idx;
+```
+
 ## Reloading
 
 `load.sql` replaces the tables and refreshes every view, so rerun it after rebuilding the CSVs. For a refresh
