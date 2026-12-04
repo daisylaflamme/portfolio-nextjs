@@ -33,8 +33,8 @@ describe("featured online retail dashboard", () => {
     assert.equal(onlineRetailDashboard.images.length, 2);
   });
 
-  it("lists the stack, with the optional services marked, and the brief's role and dates", () => {
-    assert.deepEqual(onlineRetailDashboard.stack, ["Next.js", "React", "TypeScript", "D3", "GraphQL", "Postgres (optional)", "Claude API (optional)"]);
+  it("lists the stack, with Postgres on Supabase and the Claude API, and the brief's role and dates", () => {
+    assert.deepEqual(onlineRetailDashboard.stack, ["Next.js", "React", "TypeScript", "D3", "GraphQL", "Postgres (Supabase)", "Claude API"]);
     assert.equal(onlineRetailDashboard.role, "Designer and engineer (solo)");
     assert.equal(onlineRetailDashboard.dates, "2026");
     assert.ok(onlineRetailDashboard.whatIBuilt.some((b) => b.includes("Claude Code")), "says it was built with Claude Code");
