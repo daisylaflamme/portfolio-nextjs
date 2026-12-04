@@ -6,18 +6,19 @@
 export const ONLINE_RETAIL_PATH = "/work/dashboards/online-retail";
 export const ONLINE_RETAIL_TITLE = "Online retail dashboard";
 export const ONLINE_RETAIL_SUMMARY =
-  "A million invoice lines, aggregated on the server: revenue, products, baskets, customer retention and returns.";
+  "A million invoice lines, aggregated on the server in Postgres: revenue, products, baskets, customer retention and returns, with an AI summary of any view.";
 export const ONLINE_RETAIL_DESCRIPTION =
-  "Interactive dashboard of two years of a UK online gift retailer’s orders, about a million invoice lines: revenue by month and country, products, baskets, customer cohorts and returns. Built with React, Next.js and D3.";
+  "Interactive dashboard of two years of a UK online gift retailer’s orders, about a million invoice lines: revenue by month and country, products, baskets, customer cohorts and returns. Built with React, Next.js, D3, Postgres and the Claude API.";
 export const ONLINE_RETAIL_INTRO =
-  "Two years of a UK online gift retailer’s orders, about a million invoice lines, aggregated on the server so every filter stays fast. Explore revenue, products, baskets, customer retention and returns.";
+  "Two years of a UK online gift retailer’s orders, about a million invoice lines, queried live from Postgres so every filter stays fast. Explore revenue, products, baskets, customer retention and returns, and ask Claude to summarize any view.";
 export const ONLINE_RETAIL_DATA_NOTE =
   "Data: Online Retail II, UCI Machine Learning Repository (CC BY 4.0). Cleaned and aggregated; cancellations kept as returns.";
 /**
- * The stack line. Postgres and the Claude API are built in and marked optional: they switch on
- * with ONLINE_RETAIL_DATABASE_URL and ANTHROPIC_API_KEY; without them the site uses the snapshot.
+ * The stack line. Postgres (Supabase) and the Claude API are live on the site, through
+ * ONLINE_RETAIL_DATABASE_URL and ANTHROPIC_API_KEY. The committed snapshot is the fallback if the
+ * database doesn't answer, and what local builds and CI use.
  */
-export const ONLINE_RETAIL_STACK = ["Next.js", "React", "TypeScript", "D3", "GraphQL", "Postgres (optional)", "Claude API (optional)"];
+export const ONLINE_RETAIL_STACK = ["Next.js", "React", "TypeScript", "D3", "GraphQL", "Postgres (Supabase)", "Claude API"];
 
 export type TabId = "overview" | "products" | "basket" | "customers" | "returns";
 

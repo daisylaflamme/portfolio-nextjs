@@ -78,9 +78,9 @@ export const onlineRetailDashboard: FeaturedWorkItem = {
   problem:
     "Two years of a UK online gift retailer’s orders, about a million invoice lines, are too much to ship to a browser. The dashboard needed to stay fast with every filter while answering where revenue comes from, which products and baskets matter, whether customers come back, and where returns are high.",
   whatIBuilt: [
-    "A Python cleaning script with documented rules (cancellations kept as returns, guest orders kept out of customer metrics) that turns 1.07M invoice lines into a 1.3 MB aggregated snapshot, plus CSVs for a database load.",
+    "A Python cleaning script with documented rules (cancellations kept as returns, guest orders kept out of customer metrics) that turns 1.07M invoice lines into a 1.3 MB aggregated snapshot, plus CSVs loaded into Postgres on Supabase.",
     "Five server-rendered tabs that share filters through the URL. After the first render, a filter change is one GraphQL request in which each chart asks for exactly its fields, with depth and complexity limits and CDN caching.",
-    "A typed DataSource behind every number: the committed snapshot by default, or Postgres through a read-only role and parameterized queries. An AI “Summarize this view” panel (Claude API) sends only server-computed totals, behind validation, rate limits, a daily cap and a cache. Both are built and tested, and switched off on the live site for now.",
+    "A typed DataSource behind every number: Postgres on Supabase through a read-only role and parameterized queries, with the committed snapshot as a fallback if the database doesn’t answer. An AI “Summarize this view” panel (Claude API) sends only server-computed totals, behind validation, rate limits, a daily cap and a cache shared through Postgres.",
     "Accessible by design: a summary and a data table for every chart, keyboard paths for every interaction, real tables for the matrix and heatmap, and notes wherever a filter doesn’t apply.",
     "Built with Claude Code as my coding partner. I owned the architecture and the decisions (snapshot vs Postgres vs in-browser data, why GraphQL, the guard rails, all recorded in an ADR) and directed and checked the work.",
   ],
