@@ -27,7 +27,7 @@ export const WORK_CATEGORIES: readonly WorkCategory[] = [
     id: "marketing-design",
     label: "Marketing and design",
     path: "/work/marketing-design",
-    blurb: "Landing pages, logos, ad banners and flyers",
+    blurb: "Landing pages, app prototypes, logos, ad banners and flyers",
   },
   {
     id: "presentations",

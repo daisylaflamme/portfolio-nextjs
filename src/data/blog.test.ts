@@ -7,9 +7,9 @@ import { blogPath, blogPosts, formatPostDate, getPost, headingIds, isExternal } 
 import type { BlogBlock } from "./types.ts";
 
 describe("blog posts", () => {
-  it("has unique slugs and six posts", () => {
+  it("has unique slugs and seven posts", () => {
     const slugs = blogPosts.map((post) => post.slug);
-    assert.equal(slugs.length, 6);
+    assert.equal(slugs.length, 7);
     assert.equal(new Set(slugs).size, slugs.length);
   });
 
@@ -47,8 +47,8 @@ describe("blog posts", () => {
         if (block.type !== "p" || !block.link) continue;
         const { href } = block.link;
         if (isExternal(href)) assert.doesNotThrow(() => new URL(href), href);
-        // A site link may add a query string, such as ?project= to open a case study.
-        else assert.ok(paths.has(href.split("?")[0]), href);
+        // A site link may add a query string (?project= opens a case study) or a #section.
+        else assert.ok(paths.has(href.split(/[?#]/)[0]), href);
       }
     }
   });
@@ -57,7 +57,8 @@ describe("blog posts", () => {
     for (const post of blogPosts) {
       for (const block of post.body) {
         if (block.type !== "figure") continue;
-        assert.match(block.src, /^\/images\/blog\/[a-z0-9-]+\.webp$/);
+        // Blog images live in /images/blog/; a post may also reuse a Work image, e.g. /images/archive/prototypes/.
+        assert.match(block.src, /^\/images\/(blog|archive\/[a-z0-9-]+)\/[a-z0-9-]+\.webp$/);
         assert.ok(existsSync(join("public", block.src)), block.src);
         if (block.srcLight) {
           assert.match(block.srcLight, /^\/images\/blog\/[a-z0-9-]+\.webp$/);

@@ -132,6 +132,8 @@ export const WORK_TAGS = [
   "illustration",
   // Tools and topics
   "photoshop",
+  "figma",
+  "prototype",
   "tableau",
   "javascript",
   "jquery",

@@ -4,6 +4,7 @@ import { dashboards, onlineRetailDashboard, retailDashboard } from "../src/data/
 import { graphics } from "../src/data/graphics";
 import { landingPages } from "../src/data/landingPages";
 import { presentations, SLIDESHARE_PROFILE } from "../src/data/presentations";
+import { prototypes } from "../src/data/prototypes";
 import { featuredProjectIds, projects } from "../src/data/projects";
 import { withAvailableFiles } from "../src/lib/archive";
 import { WORK_CATEGORIES } from "../src/lib/work";
@@ -11,7 +12,7 @@ import { escapeRegExp, useSavedTheme, type Theme } from "./helpers";
 
 // What the pages can show depends on which archive images are in public/ (they're
 // added separately), so expectations are computed the same way the pages do it.
-const shownGraphics = withAvailableFiles([...landingPages, ...graphics]);
+const shownGraphics = withAvailableFiles([...prototypes, ...landingPages, ...graphics]);
 const shownDashboards = withAvailableFiles(dashboards);
 const shownPresentations = withAvailableFiles(presentations);
 const EMPTY_MESSAGE = /being moved over from my old portfolio/;
@@ -86,7 +87,7 @@ test.describe("marketing and design", () => {
   test("landing pages link to their case studies, which stay in web engineering", async ({ page }) => {
     expect(landingPages.map((item) => item.id).every((id) => projects.some((p) => p.id === id))).toBe(true);
     await page.goto(path("marketing-design"));
-    const section = page.getByRole("region", { name: "Landing pages" });
+    const section = page.getByRole("region", { name: "Landing pages and prototypes" });
     for (const item of withAvailableFiles(landingPages)) {
       await expect(section.getByRole("link", { name: `Read the case study: ${item.title}` })).toHaveAttribute(
         "href",
@@ -97,6 +98,24 @@ test.describe("marketing and design", () => {
     const first = landingPages[0];
     await section.getByRole("link", { name: `Read the case study: ${first.title}` }).click();
     await expect(page.getByRole("dialog", { name: first.title })).toBeVisible();
+  });
+
+  test("prototypes sit with the landing pages and open in Figma in a new tab", async ({ page }) => {
+    await page.goto(path("marketing-design"));
+    const section = page.getByRole("region", { name: "Landing pages and prototypes" });
+    for (const item of withAvailableFiles(prototypes)) {
+      await expect(section.getByText(item.summary)).toBeVisible();
+      const link = section.getByRole("link", { name: `${item.link?.label}: ${item.title} (opens in a new tab)` });
+      await expect(link).toHaveAttribute("href", item.link?.href ?? "");
+      await expect(link).toHaveAttribute("target", "_blank");
+
+      await section.getByRole("button", { name: new RegExp(`^View ${escapeRegExp(item.title)} full size`) }).click();
+      const dialog = page.getByRole("dialog", { name: `${item.title} images` });
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toContainText(item.summary);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+    }
   });
 
   test("lightbox opens from a tile, pages with arrow keys, closes with Escape and returns focus", async ({ page }) => {
