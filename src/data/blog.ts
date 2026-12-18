@@ -1,12 +1,138 @@
 import { ONLINE_RETAIL_PATH } from "../lib/dashboards/online-retail/content.ts";
+import { GARAGE_APP_FIGMA_URL } from "./prototypes.ts";
 import type { BlogBlock, BlogPost } from "./types.ts";
 
 /**
  * Blog posts at /blog, newest first. Written from work that actually exists: Blueport Angular
  * storefronts, GifSpark (React), this Next.js portfolio, js-in-colors (Angular 22), and what
- * Daisy learned building in Webflow. A post is never dated before the work it mentions.
+ * Daisy learned building in Webflow and Figma. A post is never dated before the work it mentions.
  */
 const posts: BlogPost[] = [
+  {
+    slug: "photoshop-illustrator-to-figma",
+    title: "From Photoshop and Illustrator to Figma: the skills you already have",
+    description:
+      "How layers, groups, masks, the move and pen tools and more carry over from Photoshop and Illustrator to Figma, what's new for prototyping, and a practice project to learn it.",
+    summary:
+      "A tool-by-tool map from Photoshop and Illustrator to Figma, what's new for prototyping, and the mobile app prototype I built to practice.",
+    date: "2026-12-18",
+    kicker: "Design tools",
+    tags: ["figma", "photoshop", "illustrator", "prototyping", "ux"],
+    body: [
+      {
+        type: "p",
+        text: "If you’ve spent years in Photoshop and Illustrator, you already know more Figma than you think. Many teams now design and prototype apps and websites in Figma, and most of what you do every day has a Figma name and often the same shortcut. The bigger change isn’t the tools. It’s working in reusable parts, linking screens into a clickable prototype, and sharing one live file with your team.",
+      },
+      {
+        type: "figure",
+        src: "/images/blog/photoshop-illustrator-to-figma.webp",
+        srcLight: "/images/blog/photoshop-illustrator-to-figma-light.webp",
+        width: 1600,
+        height: 1060,
+        alt: "Table mapping Photoshop and Illustrator tools to Figma: artboards become frames (F), the layers panel stays the layers panel, groups stay groups (Ctrl+G), a clipping mask (Ctrl+7 in Illustrator) becomes Use as mask (Ctrl+Alt+M), the Move or Selection tool stays Move (V), Direct Selection (A) becomes editing a vector's points (double-click or Enter), Pen (P) and Type (T) become Pen and Text, Smart Objects and Symbols become components and instances (Ctrl+Alt+K), swatches and character styles become color and text styles and variables, layer styles become effects, and Export for screens becomes the Export panel. A strip lists what's new in Figma: auto layout, variants, prototype links and animations, live collaboration and comments, and Dev Mode handoff. Windows shortcuts are shown.",
+        caption: "Most of your Photoshop and Illustrator habits have a Figma name, often with the same shortcut.",
+      },
+      { type: "h2", text: "What carries over" },
+      {
+        type: "ul",
+        items: [
+          "Artboards → frames. A frame is a screen, but it can also clip, scroll and lay out what’s inside it, like a smart container.",
+          "Layers and groups work the same way, with the same Ctrl+G shortcut. Name your layers; your developers will thank you.",
+          "Clipping masks → “Use as mask”: the bottom layer shapes everything above it in the group, just like in Photoshop.",
+          "Move (V), Pen (P) and Text (T) keep their shortcuts. Instead of Illustrator’s Direct Selection, double-click a shape to edit its points.",
+          "Layer styles → effects: drop shadow, inner shadow and blur, with blend modes you already know.",
+          "Export for screens → the Export panel: PNG, JPG, SVG or PDF, at 1x, 2x or 3x, for any frame or layer.",
+        ],
+      },
+      { type: "h2", text: "What’s new, and why it matters for prototyping" },
+      {
+        type: "ul",
+        items: [
+          "Components and instances. Design a button or a navigation bar once; every copy updates when you change the original. It’s Illustrator symbols, built for whole interfaces.",
+          "Styles and variables. Save colors and text settings once and apply them everywhere, so a brand color change takes seconds.",
+          "Auto layout. Frames that grow and shrink with their content, like CSS flexbox: add a word to a button and it resizes.",
+          "Prototype mode. Link a button to another screen, pick a transition, and press play to click through the app like a real user.",
+          "One shared, live file. Teammates comment right on the design, developers inspect sizes and colors in Dev Mode, with no more PSDs emailed back and forth.",
+        ],
+      },
+      { type: "h2", text: "What still belongs in Photoshop and Illustrator" },
+      {
+        type: "p",
+        text: "Figma isn’t a photo editor. Retouching, compositing and color correction are still Photoshop’s job, and detailed vector art or print work is still easier in Illustrator. Finish those there, then bring the result into Figma as an image or an SVG.",
+      },
+      { type: "h2", text: "How to learn it: a course plus one small project" },
+      {
+        type: "p",
+        text: "A structured course gets you through the basics quickly. I followed LinkedIn Learning’s Figma Essential Training, which goes from frames and shapes through components, prototyping and exporting.",
+        link: {
+          href: "https://www.linkedin.com/learning/figma-essential-training-25318166",
+          label: "Figma Essential Training on LinkedIn Learning",
+        },
+      },
+      {
+        type: "p",
+        text: "Then make the lessons stick with a small project of your own. Pick an idea with three to five screens and make yourself use each part of Figma that’s new to you:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Design the screens in frames, using a phone preset.",
+          "Save your brand colors and text as styles before you reuse them.",
+          "Turn anything that repeats, like a navigation bar or a button, into a component.",
+          "Link the screens in Prototype mode and click through it with the play button.",
+          "Share the file with a link and ask someone to leave a comment.",
+        ],
+      },
+      { type: "h2", text: "My practice project: a garage organizing app" },
+      {
+        type: "p",
+        text: "To practice, I designed Garaging, a mobile app prototype for a garage organizing business, from scratch in Figma. It has three screens: a home screen with the logo and a menu button, a services screen for custom shelves and organizing, and an order summary with items and a total.",
+      },
+      {
+        type: "figure",
+        src: "/images/archive/prototypes/garage-organizing-app-cover.webp",
+        width: 1600,
+        height: 1200,
+        alt: "Three phone screens of the Garaging app prototype. Home: the Garaging logo over a photo of an organized garage, with an orange Menu button. Services: Services, Products and Promos tabs, then Custom Garage Shelves and Garage Organizing Service, each with a photo and a short description. Order: Your Order, with wall hooks and storage boxes, quantities, prices and a total of 57.00. Each screen has a bottom navigation bar with home, shopping bag, heart and more icons.",
+        caption: "The three screens of the Garaging prototype: home, services and order.",
+      },
+      {
+        type: "p",
+        text: "The reusable parts were the point of the exercise. The bottom navigation bar and the menu button are components, and the orange button color and the Instrument Sans text are saved styles. I drew the home and shopping bag icons with Figma’s shape tools and used the heart and more icons from Figma’s shared UI kit assets. The photos are placeholders I made with Figma’s AI image generation.",
+      },
+      {
+        type: "figure",
+        src: "/images/archive/prototypes/garage-organizing-app-components-styles.webp",
+        width: 1600,
+        height: 900,
+        alt: "The reusable parts of the Garaging file. Components: the bottom navigation bar with home, shopping bag, heart and more icons, used on all three screens, and the orange Menu button and label, which links the home screen to the services screen. Styles: the CTA Button color style (#F15A24) and an Instrument Sans text style at 16 with auto line height.",
+        caption: "Two components and two styles, built once and reused.",
+      },
+      {
+        type: "p",
+        text: "In Prototype mode, the screens are connected: the menu button opens the services screen, the shopping bag opens the order, and the home icon goes back to the start. The file is public, so you can open it, inspect the layers and press play to try the flow.",
+        link: { href: GARAGE_APP_FIGMA_URL, label: "Open the prototype in Figma" },
+      },
+      {
+        type: "figure",
+        src: "/images/archive/prototypes/garage-organizing-app-prototype-flow.webp",
+        width: 1244,
+        height: 784,
+        alt: "Figma's Prototype view of the Garaging app with connection lines between screens: the Menu button on the home screen links to the services screen, the shopping bag icon links to the order screen, and the home icon on the services screen links back to the home screen.",
+        caption: "Prototype mode: each line is a link from a button to a screen.",
+      },
+      {
+        type: "p",
+        text: "You can also see it with my other design work, under Landing pages and prototypes.",
+        link: { href: "/work/marketing-design#landing-pages-heading", label: "See it in my work" },
+      },
+      { type: "h2", text: "The takeaway" },
+      {
+        type: "p",
+        text: "Your eye for layout, type and color is the hard part, and you already have it. Learn Figma’s names for the tools you know, then spend your energy on what’s new: components, styles, prototypes and designing in the open with your team.",
+      },
+    ],
+  },
   {
     slug: "pair-programming-and-developer-experience",
     title: "Pair programming and developer experience: when two heads beat one",
