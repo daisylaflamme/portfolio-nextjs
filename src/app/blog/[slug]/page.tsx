@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import BlogBody from "@/components/BlogBody";
-import { blogPath, blogPosts, formatPostDate, getPost } from "@/data/blog";
+import { blogPath, blogPosts, formatPostDate, getPost, postCover } from "@/data/blog";
 import { BLOG_POST_PRIORITY, PAGES, SITE_NAME, SITE_URL, jsonLdHtml, pageMetadata } from "@/lib/seo";
 
 type Params = { slug: string };
@@ -25,7 +25,8 @@ export async function generateMetadata({
     description: post.description,
     priority: BLOG_POST_PRIORITY,
   });
-  // A post is an article, to match its BlogPosting JSON-LD.
+  const cover = postCover(post);
+  // A post is an article, to match its BlogPosting JSON-LD. Its card image is the share image.
   return {
     ...base,
     openGraph: {
@@ -34,7 +35,9 @@ export async function generateMetadata({
       publishedTime: post.date,
       authors: [SITE_NAME],
       tags: post.tags,
+      ...(cover ? { images: [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt }] } : {}),
     },
+    ...(cover ? { twitter: { card: "summary_large_image", images: [cover.src] } } : {}),
   };
 }
 
@@ -44,6 +47,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   if (!post) notFound();
 
   const url = `${SITE_URL}${blogPath(post.slug)}`;
+  const cover = postCover(post);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -52,6 +56,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     datePublished: post.date,
     url,
     author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+    ...(cover ? { image: `${SITE_URL}${cover.src}` } : {}),
   };
 
   return (
