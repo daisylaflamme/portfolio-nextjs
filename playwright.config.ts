@@ -38,6 +38,9 @@ export default defineConfig({
     timeout: 60_000,
     // A placeholder, not a secret: it makes the server render the Online Retail summary panel.
     // Every e2e test mocks /api/online-retail/summary with page.route, so nothing reaches Anthropic.
-    env: { ANTHROPIC_API_KEY: "e2e-placeholder-not-a-key" },
+    // ONLINE_RETAIL_DATABASE_URL is blanked so a local .env.local can't switch the dashboard to
+    // live Postgres: Next never overrides a variable already set (even empty), and the app treats
+    // an empty URL as unset, so e2e always runs on the committed snapshot, as in CI.
+    env: { ANTHROPIC_API_KEY: "e2e-placeholder-not-a-key", ONLINE_RETAIL_DATABASE_URL: "" },
   },
 });
