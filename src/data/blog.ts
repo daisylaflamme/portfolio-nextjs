@@ -1,6 +1,6 @@
 import { ONLINE_RETAIL_PATH } from "../lib/dashboards/online-retail/content.ts";
 import { GARAGE_APP_FIGMA_URL } from "./prototypes.ts";
-import type { BlogBlock, BlogPost } from "./types.ts";
+import type { BlogBlock, BlogCard, BlogCover, BlogPost } from "./types.ts";
 
 /**
  * Blog posts at /blog, newest first. Written from work that actually exists: Blueport Angular
@@ -17,6 +17,7 @@ const posts: BlogPost[] = [
       "A tool-by-tool map from Photoshop and Illustrator to Figma, what's new for prototyping, and the mobile app prototype I built to practice.",
     date: "2026-12-18",
     kicker: "Design tools",
+    coverSrc: "/images/archive/prototypes/garage-organizing-app-cover.webp",
     tags: ["figma", "photoshop", "illustrator", "prototyping", "ux"],
     body: [
       {
@@ -142,6 +143,7 @@ const posts: BlogPost[] = [
       "When pairing speeds a team up, when it slows it down, how mentoring fits in, and why some companies have people dedicated to developer experience.",
     date: "2026-12-01",
     kicker: "Developer experience",
+    coverGlyph: "{ } { }",
     tags: ["pair-programming", "devex", "mentoring", "teamwork", "ai"],
     body: [
       {
@@ -434,6 +436,7 @@ gtag("consent", "update", { analytics_storage: "granted" });`,
       "A plain-language map between Angular and React: where the HTML and CSS live, how components and data work, how flexible each one is, and when to choose which.",
     date: "2026-06-10",
     kicker: "Angular and React",
+    coverGlyph: "A ⇄ R",
     tags: ["angular", "react", "typescript", "css", "architecture"],
     body: [
       {
@@ -720,6 +723,41 @@ export function blogPath(slug: string): string {
 /** True for an https:// link to another site (it opens in a new tab); site paths start with "/". */
 export function isExternal(href: string): boolean {
   return href.startsWith("https://");
+}
+
+/** The card image: the figure named by coverSrc, else the first figure; undefined when the post has none. */
+export function postCover(post: BlogPost): BlogCover | undefined {
+  const figures = post.body.filter(
+    (block): block is Extract<BlogBlock, { type: "figure" }> => block.type === "figure",
+  );
+  const figure = post.coverSrc ? figures.find((f) => f.src === post.coverSrc) : figures[0];
+  if (!figure) return undefined;
+  const { src, srcLight, alt, width, height } = figure;
+  return srcLight ? { src, srcLight, alt, width, height } : { src, alt, width, height };
+}
+
+export function blogCard(post: BlogPost): BlogCard {
+  const cover = postCover(post);
+  return {
+    slug: post.slug,
+    href: blogPath(post.slug),
+    title: post.title,
+    kicker: post.kicker,
+    date: post.date,
+    dateLabel: formatPostDate(post.date),
+    summary: post.summary ?? post.description,
+    ...(cover ? { cover } : {}),
+    ...(post.coverGlyph ? { coverGlyph: post.coverGlyph } : {}),
+  };
+}
+
+/** Topics for the index filter: each kicker once, A to Z, with its post count. */
+export function blogTopics(posts: readonly BlogPost[] = blogPosts): { topic: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const post of posts) counts.set(post.kicker, (counts.get(post.kicker) ?? 0) + 1);
+  return [...counts]
+    .map(([topic, count]) => ({ topic, count }))
+    .sort((a, b) => a.topic.localeCompare(b.topic));
 }
 
 export function getPost(slug: string): BlogPost | undefined {

@@ -1,13 +1,61 @@
 import { expect, test } from "@playwright/test";
-import { blogPath, blogPosts } from "../src/data/blog";
+import { blogPath, blogPosts, blogTopics } from "../src/data/blog";
+import { blockingViolations } from "./helpers";
 import { PAGES } from "../src/lib/seo";
 
-test("blog index lists every post", async ({ page }) => {
+test("blog index features the latest post and lists every post once", async ({ page }) => {
   await page.goto(PAGES.blog.path);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(PAGES.blog.title);
+  const latest = page.getByRole("region", { name: "Latest post" });
+  await expect(latest.getByRole("heading", { level: 3, name: blogPosts[0].title })).toBeVisible();
+  const all = page.getByRole("region", { name: "All posts" });
+  await expect(all.getByRole("article")).toHaveCount(blogPosts.length - 1);
   for (const post of blogPosts) {
-    await expect(page.getByRole("heading", { level: 2, name: post.title })).toBeVisible();
+    await expect(page.getByRole("link", { name: post.title, exact: true })).toHaveCount(1);
   }
+  // The latest post's image is the LCP image and loads.
+  const hero = latest.locator("img").first();
+  await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
+test("a whole card opens its post", async ({ page }) => {
+  const post = blogPosts[1];
+  await page.goto(PAGES.blog.path);
+  const card = page.getByRole("article").filter({ has: page.getByRole("link", { name: post.title, exact: true }) });
+  // Click the image area, not the title: the title link stretches over the whole card.
+  await card.click({ position: { x: 24, y: 24 } });
+  await expect(page).toHaveURL(blogPath(post.slug));
+});
+
+test("topic chips filter the grid and announce the count", async ({ page }) => {
+  const { topic, count } = blogTopics()[0];
+  await page.goto(PAGES.blog.path);
+  const all = page.getByRole("region", { name: "All posts" });
+  const chips = all.getByRole("group", { name: "Filter posts by topic" });
+  await expect(chips.getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  const chip = chips.getByRole("button", { name: new RegExp(`^${topic}`) });
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  await expect(chips.getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "false");
+  await expect(all.getByText(`${count} ${count === 1 ? "post" : "posts"} in ${topic}`)).toBeVisible();
+  const cards = all.getByRole("article");
+  await expect(cards).toHaveCount(count);
+  for (const post of blogPosts.filter((p) => p.kicker === topic)) {
+    await expect(all.getByRole("link", { name: post.title, exact: true })).toBeVisible();
+  }
+  expect(await blockingViolations(page)).toEqual([]);
+
+  await chips.getByRole("button", { name: "All", exact: true }).click();
+  await expect(cards).toHaveCount(blogPosts.length - 1);
+});
+
+test("the blog index has Blog JSON-LD with every post", async ({ page }) => {
+  await page.goto(PAGES.blog.path);
+  const json = await page.locator('script[type="application/ld+json"]').first().textContent();
+  const data = JSON.parse(json ?? "{}") as { "@type": string; blogPost: { headline: string }[] };
+  expect(data["@type"]).toBe("Blog");
+  expect(data.blogPost.map((p) => p.headline)).toEqual(blogPosts.map((p) => p.title));
 });
 
 const withCode = blogPosts.find((p) => p.body.some((block) => block.type === "code")) ?? blogPosts[0];
@@ -33,6 +81,7 @@ test("a note is an article in Open Graph", async ({ page }) => {
   await page.goto(blogPath(post.slug));
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
   await expect(page.locator('meta[property="article:published_time"]')).toHaveAttribute("content", new RegExp(`^${post.date}`));
+  await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", /\.webp$/);
 });
 
 test("the dashboards note links to Larry's Stores", async ({ page }) => {

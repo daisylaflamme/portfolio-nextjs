@@ -3,7 +3,17 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { BLOG_POST_PRIORITY, PAGES, jsonLdHtml } from "../lib/seo.ts";
-import { blogPath, blogPosts, formatPostDate, getPost, headingIds, isExternal } from "./blog.ts";
+import {
+  blogCard,
+  blogPath,
+  blogPosts,
+  blogTopics,
+  formatPostDate,
+  getPost,
+  headingIds,
+  isExternal,
+  postCover,
+} from "./blog.ts";
 import type { BlogBlock } from "./types.ts";
 
 describe("blog posts", () => {
@@ -68,6 +78,35 @@ describe("blog posts", () => {
         assert.ok(block.width > 0 && block.height > 0, block.src);
       }
     }
+  });
+
+  it("every post has a card image or a generated cover, never both", () => {
+    for (const post of blogPosts) {
+      const cover = postCover(post);
+      assert.ok(Boolean(cover) !== Boolean(post.coverGlyph), post.slug);
+      if (post.coverSrc) assert.equal(cover?.src, post.coverSrc, `${post.slug}: coverSrc must be one of its figures`);
+      if (cover) assert.ok(existsSync(join("public", cover.src)), cover.src);
+    }
+  });
+
+  it("cards carry the index data: path, readable date and summary", () => {
+    const post = blogPosts[0];
+    const card = blogCard(post);
+    assert.equal(card.href, blogPath(post.slug));
+    assert.equal(card.dateLabel, formatPostDate(post.date));
+    assert.equal(card.summary, post.summary ?? post.description);
+    // Plain data, so it can be passed to the client grid.
+    assert.deepEqual(JSON.parse(JSON.stringify(card)), card);
+  });
+
+  it("topics list each kicker once, A to Z, and their counts add up to every post", () => {
+    const topics = blogTopics();
+    const names = topics.map((t) => t.topic);
+    assert.deepEqual(names, [...new Set(blogPosts.map((p) => p.kicker))].sort((a, b) => a.localeCompare(b)));
+    assert.equal(
+      topics.reduce((sum, t) => sum + t.count, 0),
+      blogPosts.length,
+    );
   });
 
   it("heading ids are unique within each post", () => {

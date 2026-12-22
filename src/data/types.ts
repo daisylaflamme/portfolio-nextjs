@@ -243,5 +243,32 @@ export interface BlogPost {
   summary?: string;
   /** Where the material was learned, shown under the post as "Where I learned: …". */
   source?: { label: string; href?: string };
+  /** src of the body figure to use as the card image on the blog index; defaults to the first figure. */
+  coverSrc?: string;
+  /** Short text for the generated card cover when the post has no figure, e.g. "A ⇄ R". */
+  coverGlyph?: string;
   body: BlogBlock[];
+}
+
+/** A post's card image: one of its figures (with the light-theme version, if any). */
+export interface BlogCover {
+  src: string;
+  srcLight?: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+/** What the blog index needs to draw a post's card; plain data, so it can go to a client component. */
+export interface BlogCard {
+  slug: string;
+  href: string;
+  title: string;
+  kicker: string;
+  /** ISO date, for <time dateTime>. */
+  date: string;
+  dateLabel: string;
+  summary: string;
+  cover?: BlogCover;
+  coverGlyph?: string;
 }
